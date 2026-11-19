@@ -1,7 +1,13 @@
+### November 2026
+
+- [Niels Bracher](/members/niels-bracher) presented a poster on Bayesian denoising at the [2026 Neuroscience of the Everyday World Conference](https://www.cheninstitute.org/events-new/boston-university-new-conference) at Boston University and received a Trainee Travel Award.
+- [Stefan T. Radev](/members/stefan-radev), [Alexander Fengler](/members/alexander-fengler), [Francesco Muia](/members/francesco-muia), and [Jerry Huang](/members/jerry-huang) organized the tutorial [Amortized Bayesian Calibration of Volatility Models](https://fmuia.github.io/sbi4finance/) as part of [ICAIF '26](https://icaif2026.org/) at Bocconi University.
+- [Stefan T. Radev](/members/stefan-radev) gave a talk and a workshop on recent advances in amortized inference as part of the Seminar in Advanced Research Methods at Princeton University.
+
 ### October 2026
 
 - [Konstantina Sokratous](/members/konstantina-sokratous) from the University of Missouri and [Yufei Wu](/members/yufei-wu) from KU Leuven visited BayesOps.
-- [Stefan T. Radev](/members/stefan-radev) gave an invited talk on simulation-based inference at the [Data-Driven Modeling, Simulation and Inference for Neurobiological Problems](https://www.nitmb.org/event/data-driven-modeling-simulation-and-inference-for-neurobiological-problemsdaniele-avitabile-vrije-universiteit-amsterdam-brent-doiron-university-of-chicago-daniel-sanz-alonso-university-of-chic/) workshop hosted by NITMB.
+- [Stefan T. Radev](/members/stefan-radev) gave a talk on simulation-based inference at the [Data-Driven Modeling, Simulation and Inference for Neurobiological Problems](https://www.nitmb.org/event/data-driven-modeling-simulation-and-inference-for-neurobiological-problemsdaniele-avitabile-vrije-universiteit-amsterdam-brent-doiron-university-of-chicago-daniel-sanz-alonso-university-of-chic/) workshop hosted by NITMB.
 
 ### September 2026
 
