@@ -3,7 +3,7 @@ import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded'
 import { ArrowLinkButton, LinkButton } from '@/components/links'
 import { CaptionText, Section, SectionHead, TileGrid } from '@/components/PageElements'
 import { ProjectTile, Tile, TileBody, TileMedia, TileTitle } from '@/components/Tiles'
-import { DiffusionField } from '@/components/DesktopVisuals'
+import { DesktopHomeAnimation } from '@/components/DesktopVisuals'
 import ScientificField from '@/components/ScientificField'
 import NewsTimeline from '@/components/NewsTimeline'
 import { getNews, getProducts } from '@/lib/content'
@@ -56,7 +56,7 @@ export default function HomePage() {
           overflow: 'hidden',
         }}
       >
-        <DiffusionField />
+        <DesktopHomeAnimation />
         <Container sx={{ position: 'relative', py: { xs: 7, md: 9 } }}>
           <Typography
             component="h1"

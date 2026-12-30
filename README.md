@@ -107,6 +107,21 @@ npx next dev -p 4001
 | `public/` | `CNAME`, `.nojekyll`, and the generated `images/`. |
 | `scripts/` | Citation resolution, image optimization, RSS feed generation. |
 
+### Homepage animations
+
+`src/app/page.jsx` places `DesktopHomeAnimation` in the hero. `DesktopVisuals.jsx`
+decides whether to mount it. `HomeAnimation.jsx` selects one lazy-loaded field,
+with diffusion as the default.
+
+Build each new field in its own file alongside `DiffusionField.jsx`, with any
+math helpers in `src/lib/`. Each field exports a default component that positions
+its decorative layer inside the hero and leaves links clickable. Canvas fields
+can use `animateCanvas` for timing, reduced motion, and cleanup.
+
+For parallel work, develop the field and its helpers independently. At integration,
+add one `dynamic(() => import('./NewField'))` entry in `HomeAnimation.jsx`.
+The homepage layout, mobile check, and existing fields can stay unchanged.
+
 ## Editing content
 
 Everything editable lives in `content/`:
