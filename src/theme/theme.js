@@ -1,7 +1,7 @@
 'use client'
 
 import { createTheme } from '@mui/material/styles'
-import { neonBoxShadow, neonIconFilter, linkHoverSx } from './effects'
+import { desktopVisuals, neonBoxShadow, neonIconFilter, linkHoverSx, pageMotion } from './effects'
 
 // Warm paper and deep ink, with vivid violet and raspberry accents.
 const light = {
@@ -71,7 +71,7 @@ const theme = createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         html: {
-          scrollBehavior: 'smooth',
+          [pageMotion]: { scrollBehavior: 'smooth' },
           WebkitFontSmoothing: 'antialiased',
           // Fluid root size: every rem scales from the reader's default (100%) at
           // 1440px wide up to 112.5% at 2560px, so text keeps pace on large screens.
@@ -81,10 +81,18 @@ const theme = createTheme({
         },
         body: { minWidth: 320 },
         '::selection': { backgroundColor: 'color-mix(in srgb, var(--mui-palette-primary-main) 23%, transparent)' },
+        // On mobile, let the title lead the intro without delaying navigation.
+        '@keyframes intro-in': {
+          from: { opacity: 0.15, transform: 'translateY(6px)' },
+        },
+        'main h1, main header p, main h1 + p': {
+          animation: 'intro-in 320ms ease-out backwards',
+          '&:is(p)': { animationDelay: '60ms' },
+          [desktopVisuals]: { animation: 'none' },
+        },
         // The theme toggle cross-fades the page; the browser default is too quick to read as a fade.
         '::view-transition-old(root), ::view-transition-new(root)': { animationDuration: '.45s', animationTimingFunction: 'ease-in-out' },
         '@media (prefers-reduced-motion: reduce)': {
-          html: { scrollBehavior: 'auto' },
           '*, *::before, *::after': { animation: 'none !important', transition: 'none !important' },
         },
         // Anchor targets clear the sticky header.

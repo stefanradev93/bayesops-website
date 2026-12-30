@@ -21,6 +21,7 @@ import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded'
 import BrandLogo from './BrandLogo'
 import ThemeToggle from './ThemeToggle'
 import { nav, site } from '@/lib/site'
+import { desktopVisuals } from '@/theme/effects'
 
 const isActive = (pathname, href) => pathname === href || pathname.startsWith(`${href}/`)
 
@@ -83,9 +84,12 @@ export default function SiteHeader() {
         sx={{
           borderBottom: '1px solid',
           borderColor: scrolled ? 'divider' : 'transparent',
-          bgcolor: 'color-mix(in srgb, var(--mui-palette-background-default) 90%, transparent)',
-          backdropFilter: 'blur(12px)',
-          transition: 'background-color .25s ease, border-color .25s ease',
+          bgcolor: 'background.default',
+          [desktopVisuals]: {
+            bgcolor: 'color-mix(in srgb, var(--mui-palette-background-default) 90%, transparent)',
+            backdropFilter: 'blur(12px)',
+            transition: 'background-color .25s ease, border-color .25s ease',
+          },
         }}
       >
         <Container>

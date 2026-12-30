@@ -10,6 +10,7 @@ import { animateCanvas } from '@/lib/canvasAnimation'
 import { chartSx, clamp, placeTooltip, smoothstep, tooltipSx } from '@/lib/demoChart'
 import { useBayesFlowDemo } from './BayesFlowDemoContext'
 import { TextLink } from './links'
+import demo from '../../content/demos/bayesflow-lotka-volterra.json'
 
 const PLAYBACK = 12500
 const LOOP = 16000
@@ -26,7 +27,8 @@ const sampleAt = (series, index, column) => {
 }
 
 export default function BayesFlowSimulation() {
-  const { demo, example, exampleIndex, revealed, selectExample, reveal } = useBayesFlowDemo()
+  const { exampleIndex, revealed, selectExample, reveal } = useBayesFlowDemo()
+  const example = demo.examples[exampleIndex]
   const hostRef = useRef(null)
   const tooltipRef = useRef(null)
   const valuesRef = useRef([])

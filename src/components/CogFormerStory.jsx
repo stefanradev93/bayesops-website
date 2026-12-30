@@ -1,7 +1,8 @@
 import { Box, Container, Typography } from '@mui/material'
-import CogFormerRecovery from './CogFormerRecovery'
+import { CogFormerRecovery } from './DesktopVisuals'
 import CollapsibleProductEmbed from './CollapsibleProductEmbed'
 import { assetUrl } from '@/lib/format'
+import { desktopOnlySx, desktopVisuals } from '@/theme/effects'
 
 function StoryCopy({ section }) {
   return (
@@ -19,7 +20,7 @@ function StoryCopy({ section }) {
 export default function CogFormerStory({ sections, demoUrl }) {
   return (
     <>
-      <Container component="section" aria-label="CogFormer model families" sx={{ minHeight: '100svh', py: { xs: 7, md: 10 }, display: 'flex', alignItems: 'center' }}>
+      <Container component="section" aria-label="CogFormer model families" sx={{ [desktopVisuals]: { minHeight: '100svh' }, py: { xs: 7, md: 10 }, display: 'flex', alignItems: 'center' }}>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 1fr) minmax(0, 1.6fr)' }, gap: { xs: 5, lg: 6 }, alignItems: 'center' }}>
           <StoryCopy section={sections.bayesgpt} />
           <Box component="figure" sx={{ m: 0, minWidth: 0 }}>
@@ -28,14 +29,14 @@ export default function CogFormerStory({ sections, demoUrl }) {
           </Box>
         </Box>
       </Container>
-      <Container component="section" aria-label="CogFormer ensemble recovery illustration" sx={{ minHeight: '100svh', py: { xs: 7, md: 10 }, display: 'flex', alignItems: 'center', borderTop: '1px solid', borderColor: 'divider' }}>
-        <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 2.2fr) minmax(0, 1fr)' }, gap: { xs: 5, lg: 6 }, alignItems: 'center' }}>
-          <Box component="figure" sx={{ m: 0, minWidth: 0 }}>
+      <Container component="section" aria-label="CogFormer model designs" sx={{ [desktopVisuals]: { minHeight: '100svh' }, py: { xs: 7, md: 10 }, display: 'flex', alignItems: 'center', borderTop: '1px solid', borderColor: 'divider' }}>
+        <Box sx={{ width: '100%', [desktopVisuals]: { display: 'grid' }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 2.2fr) minmax(0, 1fr)' }, gap: { xs: 5, lg: 6 }, alignItems: 'center' }}>
+          <Box component="figure" sx={{ ...desktopOnlySx, m: 0, minWidth: 0 }}>
             <CogFormerRecovery />
           </Box>
           <Box>
             <StoryCopy section={sections.recovery} />
-            <Typography color="text.secondary" sx={{ mt: 3, maxWidth: 510 }}>{sections.recovery.description}</Typography>
+            <Typography color="text.secondary" sx={{ ...desktopOnlySx, mt: 3, maxWidth: 510 }}>{sections.recovery.description}</Typography>
           </Box>
         </Box>
       </Container>

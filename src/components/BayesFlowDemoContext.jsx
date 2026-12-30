@@ -4,14 +4,14 @@ import { createContext, useContext, useMemo, useState } from 'react'
 
 const DemoContext = createContext(null)
 
-export function BayesFlowDemoProvider({ demo, children }) {
+export function BayesFlowDemoProvider({ children }) {
   const [exampleIndex, setExampleIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const value = useMemo(() => ({
-    demo, example: demo.examples[exampleIndex], exampleIndex, revealed,
+    exampleIndex, revealed,
     selectExample: (index) => { setExampleIndex(index); setRevealed(false) },
     reveal: () => setRevealed(true),
-  }), [demo, exampleIndex, revealed])
+  }), [exampleIndex, revealed])
   return <DemoContext.Provider value={value}>{children}</DemoContext.Provider>
 }
 

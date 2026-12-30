@@ -1,13 +1,15 @@
 import { Fragment } from 'react'
 import { Box, Container, Typography } from '@mui/material'
-import BayesFlowBackendOrbit from './BayesFlowBackendOrbit'
-import BayesFlowDiagnostics from './BayesFlowDiagnostics'
-import { getBayesFlowDemo } from '@/lib/content'
+import { desktopOnlySx, desktopVisuals } from '@/theme/effects'
 import { BayesFlowDemoProvider } from './BayesFlowDemoContext'
-import BayesFlowSimulation from './BayesFlowSimulation'
-import BayesFlowDensityBackground from './BayesFlowDensityBackground'
+import { BayesFlowBackendOrbit, BayesFlowDiagnostics, BayesFlowSimulation } from './DesktopVisuals'
 
 const headingSx = { fontSize: { xs: '2.15rem', md: 'clamp(2.4rem, 3.2vw, 4rem)' }, textWrap: 'balance' }
+const sectionSx = {
+  minWidth: 0,
+  [desktopVisuals]: { display: 'grid', gridTemplateRows: 'subgrid', gridRow: 'span 2', rowGap: 5 },
+}
+const figureSx = { ...desktopOnlySx, m: 0, minWidth: 0 }
 
 // Copy can place a logo in running text with a {name} token.
 const inlineLogos = {
@@ -27,28 +29,35 @@ function StoryCopy({ section }) {
 }
 
 export default function BayesFlowStory({ sections }) {
-  const demo = getBayesFlowDemo()
   return (
-    <BayesFlowDemoProvider demo={demo}>
+    <BayesFlowDemoProvider>
       <Container sx={{ pt: { xs: 7, md: 12 }, pb: { xs: 6, md: 9 } }}>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' }, columnGap: { md: 6, lg: 8 }, rowGap: { xs: 7, md: 5 } }}>
-          <Box component="section" aria-label="BayesFlow learns inference from your simulator" sx={{ minWidth: 0, display: 'grid', gridTemplateRows: { xs: 'auto auto', md: 'subgrid' }, gridRow: { md: 'span 2' }, rowGap: 5 }}>
+          <Box component="section" aria-label="BayesFlow learns inference from your simulator" sx={sectionSx}>
             <StoryCopy section={sections.simulation} />
             <BayesFlowSimulation />
           </Box>
-          <Box component="section" aria-label="BayesFlow backend support" sx={{ minWidth: 0, position: 'relative', isolation: 'isolate', overflow: 'clip', display: 'grid', gridTemplateRows: { xs: 'auto auto', md: 'subgrid' }, gridRow: { md: 'span 2' }, rowGap: 5 }}>
-            <BayesFlowDensityBackground />
+          <Box component="section" aria-label="BayesFlow backend support" sx={{ ...sectionSx, position: 'relative', isolation: 'isolate', overflow: 'clip' }}>
+            <Box aria-hidden="true" data-bayesflow-density-background sx={{
+              [desktopVisuals]: {
+                position: 'absolute', inset: 0, pointerEvents: 'none',
+                background: 'url(/images/products/bayesflow/density.svg) center / cover no-repeat',
+                opacity: .14, '.dark &': { opacity: .19 },
+                maskImage: 'linear-gradient(180deg, transparent, #000 20%, #000 78%, transparent), linear-gradient(90deg, #0004, #0007 45%, #000 75%)',
+                maskComposite: 'intersect',
+              },
+            }} />
             <StoryCopy section={sections.backends} />
-            <Box component="figure" sx={{ m: 0, minWidth: 0, position: 'relative', alignSelf: 'start' }}>
+            <Box component="figure" sx={{ ...figureSx, position: 'relative', alignSelf: 'start' }}>
               <BayesFlowBackendOrbit />
             </Box>
           </Box>
         </Box>
       </Container>
-      <Container component="section" id="bayesflow-diagnostics" aria-label="BayesFlow posterior estimation and diagnostics demo" sx={{ pt: { xs: 3, md: 4 }, pb: { xs: 7, md: 12 } }}>
-        <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: { xs: 6, md: 9 }, display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, .65fr) minmax(0, 1.65fr)' }, gap: { xs: 5, lg: 7 }, alignItems: 'start' }}>
+      <Container component="section" id="bayesflow-diagnostics" aria-label="BayesFlow posterior estimation and diagnostics" sx={{ pt: { xs: 3, md: 4 }, pb: { xs: 7, md: 12 } }}>
+        <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: { xs: 6, md: 9 }, [desktopVisuals]: { display: 'grid' }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, .65fr) minmax(0, 1.65fr)' }, gap: { xs: 5, lg: 7 }, alignItems: 'start' }}>
           <StoryCopy section={sections.diagnostics} />
-          <Box component="figure" sx={{ m: 0, minWidth: 0 }}>
+          <Box component="figure" sx={figureSx}>
             <BayesFlowDiagnostics />
             <Typography component="figcaption" color="text.secondary" sx={{ mt: 3, maxWidth: 760, fontSize: '.75rem', lineHeight: 1.7 }}>{sections.diagnostics.caption}</Typography>
           </Box>

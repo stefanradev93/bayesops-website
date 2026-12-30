@@ -1,7 +1,6 @@
 import { Box, Container, Typography } from '@mui/material'
-import SuperstatsPosterior from './SuperstatsPosterior'
+import SuperstatsExplorer from './SuperstatsExplorer'
 import { ArrowLinkButton } from './links'
-import { getSuperstatsDemo } from '@/lib/content'
 
 const headingSx = { fontSize: { xs: '2.15rem', md: 'clamp(2.4rem, 3.2vw, 4rem)' }, textWrap: 'balance' }
 
@@ -16,7 +15,7 @@ export default function SuperstatsStory({ sections }) {
             </Box>
             <Typography color="text.secondary" sx={{ maxWidth: 580 }}>{sections.posterior.body}</Typography>
           </Box>
-          <SuperstatsPosterior demo={getSuperstatsDemo()} caption={sections.posterior.caption} />
+          <SuperstatsExplorer caption={sections.posterior.caption} />
         </Container>
       </Box>
       <Container component="section" aria-labelledby="superstats-workflow" sx={{ py: { xs: 7, md: 11 } }}>

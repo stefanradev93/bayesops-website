@@ -5,6 +5,7 @@ import { Box, Button, Checkbox, FormControlLabel, Slider, Stack, ToggleButton, T
 import PauseRounded from '@mui/icons-material/PauseRounded'
 import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded'
 import { TextLink } from './links'
+import demo from '../../content/demos/superstats-ddm.json'
 
 const primary = 'var(--mui-palette-primary-main)'
 const secondary = 'var(--mui-palette-secondary-main)'
@@ -20,7 +21,7 @@ function Legend({ color, children, band, dashed }) {
   return <Box component="span" sx={{ display: 'inline-flex', gap: 1, alignItems: 'center', fontSize: '.75rem', color: 'text.secondary' }}><Box component="span" sx={{ width: 18, height: band ? 10 : 0, bgcolor: band ? color : 'transparent', opacity: band ? .2 : 1, borderTop: band ? 0 : `2px ${dashed ? 'dashed' : 'solid'} ${color}` }} />{children}</Box>
 }
 
-export default function SuperstatsPosterior({ demo, caption }) {
+export default function SuperstatsPosterior({ caption, allowPlayback }) {
   const id = useId()
   const [parameterKey, setParameterKey] = useState('v')
   const [exampleIndex, setExampleIndex] = useState(0)
@@ -33,11 +34,11 @@ export default function SuperstatsPosterior({ demo, caption }) {
   const count = posterior.median.length
 
   useEffect(() => {
-    if (!playing) return
+    if (!playing || !allowPlayback) return
     // Playback visits saved trial-wise marginals; the conditioning dataset stays fixed.
     const timer = window.setInterval(() => setTrial((value) => (value + 1) % count), 200)
     return () => window.clearInterval(timer)
-  }, [playing, count])
+  }, [playing, allowPlayback, count])
 
   useEffect(() => {
     const stop = () => { if (document.hidden) setPlaying(false) }
@@ -131,7 +132,7 @@ export default function SuperstatsPosterior({ demo, caption }) {
         </Box>
       </Box>
       <Stack direction="row" sx={{ gap: 3, mt: 4, alignItems: 'center' }}>
-        <Button onClick={() => setPlaying((value) => !value)} startIcon={playing ? <PauseRounded /> : <PlayArrowRounded />} sx={{ flexShrink: 0 }}>{playing ? 'Pause' : 'Play'}</Button>
+        {allowPlayback && <Button onClick={() => setPlaying((value) => !value)} startIcon={playing ? <PauseRounded /> : <PlayArrowRounded />} sx={{ flexShrink: 0 }}>{playing ? 'Pause' : 'Play'}</Button>}
         <Box sx={{ flex: 1, minWidth: 0 }}><Typography id={`${id}-time`} sx={{ fontSize: '.8rem' }}>Inspect trial · {trial + 1}</Typography><Slider aria-labelledby={`${id}-time`} min={0} max={count - 1} value={trial} onChange={(_, value) => selectTrial(value)} getAriaValueText={(value) => `Trial ${value + 1}`} /></Box>
       </Stack>
       <FormControlLabel control={<Checkbox checked={showTruth} onChange={(_, value) => setShowTruth(value)} size="small" />} label="Show simulated truth" sx={{ '& .MuiFormControlLabel-label': { fontSize: '.8rem' } }} />

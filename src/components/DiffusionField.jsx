@@ -343,11 +343,8 @@ export default function DiffusionField() {
   }, [])
 
   return (
-    <Box
-      ref={canvasRef}
-      component="canvas"
-      aria-hidden="true"
-      sx={{ position: 'absolute', inset: 0, zIndex: 1, width: '100%', height: '100%' }}
-    />
+    <Box aria-hidden="true" sx={{ position: 'absolute', inset: '0 3% 0 40%', pointerEvents: 'none', maskImage: 'linear-gradient(90deg, transparent, #000 40%)' }}>
+      <Box component="canvas" ref={canvasRef} sx={{ position: 'absolute', inset: 0, zIndex: 1, width: '100%', height: '100%' }} />
+    </Box>
   )
 }

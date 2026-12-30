@@ -1,23 +1,24 @@
 'use client'
 
 import { flushSync } from 'react-dom'
-import { IconButton, Tooltip } from '@mui/material'
+import { IconButton, Tooltip, useMediaQuery } from '@mui/material'
 import { useColorScheme } from '@mui/material/styles'
 import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined'
 import LightModeOutlined from '@mui/icons-material/LightModeOutlined'
+import { pageMotion } from '@/theme/effects'
 
 export default function ThemeToggle() {
   const { mode, systemMode, setMode } = useColorScheme()
+  const animate = useMediaQuery(pageMotion)
   // `mode` is undefined until the provider mounts; render a stable placeholder
   // so the button does not shift the toolbar on hydration.
   if (!mode) return <IconButton disabled aria-hidden sx={{ opacity: 0 }}><DarkModeOutlined /></IconButton>
 
   const resolved = mode === 'system' ? systemMode : mode
   const next = resolved === 'dark' ? 'light' : 'dark'
-  // Cross-fade the whole page between schemes where View Transitions are
-  // supported; elsewhere, and with reduced motion, the switch stays instant.
+  // Only take full-page snapshots for desktop transitions.
   const switchMode = () => {
-    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!animate || !document.startViewTransition) {
       setMode(next)
       return
     }

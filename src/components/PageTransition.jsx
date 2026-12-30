@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
-import { Box } from '@mui/material'
+import { Box, useMediaQuery } from '@mui/material'
+import { pageMotion } from '@/theme/effects'
 
 const transitionDuration = 180
 
 /** Keeps the site chrome steady while routed page content fades out and in. */
 export default function PageTransition({ children }) {
+  const animate = useMediaQuery(pageMotion)
   const pathname = usePathname()
   const router = useRouter()
   const pathRef = useRef(pathname)
@@ -21,9 +23,14 @@ export default function PageTransition({ children }) {
     incomingRef.current = children
   }, [children])
 
+  // A resize during the outgoing fade should still complete the navigation.
+  useEffect(() => () => window.clearTimeout(navigationTimerRef.current), [])
+
   // Start the outgoing fade before Next commits an internal link navigation.
   // Capture phase lets this run before the Link component's own click handler.
   useEffect(() => {
+    if (!animate) return
+
     const handleClick = (event) => {
       if (
         event.defaultPrevented ||
@@ -47,11 +54,6 @@ export default function PageTransition({ children }) {
 
       event.preventDefault()
       const href = `${destination.pathname}${destination.search}${destination.hash}`
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        router.push(href)
-        return
-      }
-
       window.clearTimeout(navigationTimerRef.current)
       leavingRef.current = true
       setVisible(false)
@@ -61,17 +63,13 @@ export default function PageTransition({ children }) {
     }
 
     document.addEventListener('click', handleClick, true)
-    return () => {
-      document.removeEventListener('click', handleClick, true)
-      window.clearTimeout(navigationTimerRef.current)
-    }
-  }, [router])
+    return () => document.removeEventListener('click', handleClick, true)
+  }, [animate, router])
 
   useEffect(() => {
     if (pathname === pathRef.current) return undefined
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reducedMotion || leavingRef.current) {
+    if (!animate || leavingRef.current) {
       const frame = requestAnimationFrame(() => {
         pathRef.current = pathname
         leavingRef.current = false
@@ -93,21 +91,18 @@ export default function PageTransition({ children }) {
       cancelAnimationFrame(fadeFrame)
       window.clearTimeout(swapTimer)
     }
-  }, [pathname])
+  }, [animate, pathname])
 
   return (
     <Box
-      sx={{
+      sx={animate ? {
         opacity: visible ? 1 : 0,
         pointerEvents: visible ? 'auto' : 'none',
         transition: `opacity ${transitionDuration}ms ease`,
         willChange: 'opacity',
-        '@media (prefers-reduced-motion: reduce)': {
-          transition: 'none',
-        },
-      }}
+      } : undefined}
     >
-      {content}
+      {animate ? content : children}
     </Box>
   )
 }

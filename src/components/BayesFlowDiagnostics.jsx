@@ -10,6 +10,7 @@ import { animateCanvas } from '@/lib/canvasAnimation'
 import { chartSx, clamp, placeTooltip, smoothstep, tooltipSx } from '@/lib/demoChart'
 import { calibrationDifference, calibrationEnvelope, calibrationLimit } from '@/lib/researchModels'
 import { useBayesFlowDemo } from './BayesFlowDemoContext'
+import demo from '../../content/demos/bayesflow-lotka-volterra.json'
 
 const CYCLE = 18000
 const GROWTH = 12500
@@ -35,7 +36,8 @@ function correlation(samples) {
 
 /** Playback of posterior samples from the trained Lotka–Volterra network. */
 export default function BayesFlowDiagnostics() {
-  const { demo, example, revealed } = useBayesFlowDemo()
+  const { exampleIndex, revealed } = useBayesFlowDemo()
+  const example = demo.examples[exampleIndex]
   const hostRef = useRef(null)
   const tooltipRef = useRef(null)
   const countRef = useRef(null)
@@ -238,7 +240,7 @@ export default function BayesFlowDiagnostics() {
 
     const stop = animateCanvas({ element: host, render, resize, paused: pausedRef.current, offset: clockRef.current, reducedTime: 14000, controls })
     return () => { stop(); svg.remove() }
-  }, [demo, example, revealed, total, id])
+  }, [example, revealed, total, id])
 
   return (
     <Box data-bayesflow-diagnostics>

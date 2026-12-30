@@ -4,8 +4,12 @@ The BayesOps lab website, built with **Next.js (App Router)** and **Material UI*
 
 The site is exported as fully static HTML — every page, including each publication
 list and team profile, is rendered at build time. There is no server
-to run and no client-side data fetching, so the content is in the HTML that search
-engines and link previews see.
+to run. The text is in the HTML that search engines and link previews see.
+
+Animated figures load on screens at least 900px wide with a fine pointer.
+The static export includes the research trajectories and BayesFlow background
+as separate assets so smaller and touch-only devices can skip them. On these
+devices the Superstats trial explorer loads on request and uses manual controls.
 
 ## Running locally
 

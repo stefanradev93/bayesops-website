@@ -1,4 +1,4 @@
-import { Box } from '@mui/material'
+export const dynamic = 'force-static'
 
 const viridis = ['#440154', '#3B528B', '#21918C', '#5DC963', '#FDE725']
 const peaks = [
@@ -23,8 +23,7 @@ function colorAt(height) {
   }).join('')}`
 }
 
-// Decorative Gaussian surfaces echo the original BayesFlow banner. Calculate
-// the static mesh once on the server; no client drawing or animation is needed.
+// Export one desktop background image instead of embedding the mesh in every page.
 const steps = 34
 const cells = Array.from({ length: steps * steps }, (_, index) => {
   const x = -4 + (index % steps) * 8 / steps
@@ -39,32 +38,10 @@ const cells = Array.from({ length: steps * steps }, (_, index) => {
   }
 }).sort((a, b) => a.depth - b.depth)
 
-export default function BayesFlowDensityBackground() {
-  return (
-    <Box
-      aria-hidden="true"
-      data-bayesflow-density-background
-      sx={{
-        position: 'absolute', inset: 0, pointerEvents: 'none', userSelect: 'none',
-        opacity: { xs: .1, md: .14 },
-        '.dark &': { opacity: { xs: .13, md: .19 } },
-        maskImage: 'linear-gradient(180deg, transparent, #000 20%, #000 78%, transparent)',
-      }}
-    >
-      <Box
-        component="svg"
-        viewBox="0 0 1600 760"
-        preserveAspectRatio="xMidYMid slice"
-        focusable="false"
-        sx={{
-          display: 'block', width: '100%', height: '100%',
-          maskImage: 'linear-gradient(90deg, #0004, #0007 45%, #000 75%)',
-        }}
-      >
-        <g stroke="#FFFFFF" strokeWidth=".8" strokeLinejoin="round">
-          {cells.map((cell, index) => <polygon key={index} points={cell.points} fill={cell.fill} />)}
-        </g>
-      </Box>
-    </Box>
-  )
+export function GET() {
+  const polygons = cells.map(({ points, fill }) => `<polygon points="${points}" fill="${fill}"/>`).join('')
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760">
+    <g stroke="#FFFFFF" stroke-width=".8" stroke-linejoin="round">${polygons}</g>
+  </svg>`
+  return new Response(svg, { headers: { 'Content-Type': 'image/svg+xml' } })
 }

@@ -3,10 +3,11 @@ import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded'
 import { ArrowLinkButton, LinkButton } from '@/components/links'
 import { CaptionText, Section, SectionHead, TileGrid } from '@/components/PageElements'
 import { ProjectTile, Tile, TileBody, TileMedia, TileTitle } from '@/components/Tiles'
-import DiffusionField from '@/components/DiffusionField'
+import { DiffusionField } from '@/components/DesktopVisuals'
 import ScientificField from '@/components/ScientificField'
 import NewsTimeline from '@/components/NewsTimeline'
 import { getNews, getProducts } from '@/lib/content'
+import { desktopVisuals } from '@/theme/effects'
 
 export const metadata = {
   alternates: { canonical: '/' },
@@ -51,30 +52,16 @@ export default function HomePage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          // Fill the viewport below the sticky header so the next section never peeks in.
-          minHeight: { xs: 'calc(100svh - 64px)', md: 'calc(100svh - 72px)' },
+          [desktopVisuals]: { minHeight: 'calc(100svh - 72px)' },
           overflow: 'hidden',
         }}
       >
-        <Box
-          sx={{
-            position: 'absolute',
-            inset: { xs: 0, md: '0 3% 0 40%' },
-            opacity: { xs: 0.55, md: 1 },
-            pointerEvents: 'none',
-            maskImage: {
-              xs: 'linear-gradient(90deg, transparent, rgb(0 0 0 / 0.55) 35%, #000)',
-              md: 'linear-gradient(90deg, transparent, #000 40%)',
-            },
-          }}
-        >
-          <DiffusionField />
-        </Box>
-        <Container sx={{ position: 'relative', py: { xs: 6, md: 9 } }}>
+        <DiffusionField />
+        <Container sx={{ position: 'relative', py: { xs: 7, md: 9 } }}>
           <Typography
             component="h1"
             variant="h1"
-            sx={{ maxWidth: 1100, fontWeight: 450, fontSize: { xs: 'clamp(2rem, 8.3vw, 3.5rem)', sm: 'clamp(3rem, 6vw, 4.5rem)', md: 'clamp(3.75rem, 5.2vw, 6.5rem)' } }}
+            sx={{ maxWidth: 1100, fontWeight: 450, fontSize: { xs: 'clamp(2rem, 10.4vw, 3rem)', sm: 'clamp(3rem, 6vw, 4.5rem)', md: 'clamp(3.75rem, 5.2vw, 6.5rem)' } }}
           >
             Where AI meets
             <Box component="span" sx={{ display: 'block', color: 'primary.main' }}>

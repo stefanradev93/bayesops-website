@@ -1,28 +1,16 @@
 import { Box, Typography } from '@mui/material'
 import { PageHero, Section, SectionHead, TileGrid } from '@/components/PageElements'
-import ResearchFigure from '@/components/ResearchFigure'
+import { ResearchFigure } from '@/components/DesktopVisuals'
 import PublicationBrowser from '@/components/PublicationBrowser'
 import { ProjectTile } from '@/components/Tiles'
-import { getAwards, getCitations, getSuperstatsDemo } from '@/lib/content'
+import { getAwards, getCitations } from '@/lib/content'
+import { desktopOnlySx } from '@/theme/effects'
 
 export const metadata = {
   title: 'Research',
   description:
     'The BayesOps research directions, funded awards, and recent papers spanning Bayesian inference, generative AI, and computational modeling.',
   alternates: { canonical: '/research' },
-}
-
-// Five recorded trajectories from the Superstats product demo, alternating drift rate (v)
-// and boundary separation (a) across its sequences.
-const superstatsPanels = [[0, 'v'], [1, 'a'], [1, 'v'], [3, 'a'], [3, 'v']]
-const round = (values) => values.map((value) => Math.round(value * 1000) / 1000)
-
-function getSuperstatsPosteriors() {
-  const { examples } = getSuperstatsDemo()
-  return superstatsPanels.map(([sequence, key]) => {
-    const { truth, median, lower, upper } = examples[sequence].parameters[key]
-    return { truth: round(truth), median: round(median), lower: round(lower), upper: round(upper) }
-  })
 }
 
 const streams = [
@@ -45,7 +33,6 @@ const streams = [
 export default function ResearchPage() {
   const awards = getAwards()
   const citations = getCitations()
-  const posteriors = getSuperstatsPosteriors()
 
   return (
     <>
@@ -57,7 +44,7 @@ export default function ResearchPage() {
       />
 
       <Section id="directions" sx={{ pt: { xs: 0, md: 0 }, pb: { xs: 4, md: 7 } }}>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' }, gap: { xs: 4, md: 8 } }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' }, columnGap: 8 }}>
           {streams.map((stream, index) => (
             <Box
               component="article"
@@ -92,9 +79,9 @@ export default function ResearchPage() {
               <Box
                 component="figure"
                 aria-label={index === 0 ? 'Three rows of five plots: parameter recovery with posterior uncertainty as samples accumulate; recorded Superstats posterior medians and 95% intervals for the drift rate and boundary separation of a drift-diffusion model, sweeping across trials against the simulated truth; and evolving 128 by 128 Gaussian random fields with power-law spectra whose exponent alpha rises from 1.8 to 5, so structures grow from fine grain to broad blobs' :'Virus propagation through a moving 128-node network based on a Delaunay mesh with long edges removed, with infection chains tracing its connections in rose. Below, five readouts of the same outbreak: the share infected, new infections over time, the share infected in each of three clusters, the share descending from each of two seed infections, and transmission generation against infection time'}
-                sx={{ m: 0, minWidth: 0 }}
+                sx={{ ...desktopOnlySx, m: 0, minWidth: 0, aspectRatio: '5 / 3' }}
               >
-                <ResearchFigure kind={index === 0 ? 'bayesian' : 'systems'} posteriors={index === 0 ? posteriors : undefined} sx={{ aspectRatio: '5 / 3' }} />
+                <ResearchFigure kind={index === 0 ? 'bayesian' : 'systems'} sx={{ height: '100%' }} />
               </Box>
             </Box>
           ))}

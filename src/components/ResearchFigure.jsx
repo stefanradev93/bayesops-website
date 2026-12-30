@@ -27,7 +27,7 @@ const smoothstep = (value) => {
   return t * t * (3 - 2 * t)
 }
 
-export default function ResearchFigure({ kind, posteriors = [], sx }) {
+export default function ResearchFigure({ kind, sx }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -37,6 +37,7 @@ export default function ResearchFigure({ kind, posteriors = [], sx }) {
     if (!host || !context) return undefined
     let network = null
     let diagnostics = null
+    let posteriors = []
     let fields = []
     let fieldColors = {}
     let outbreak = -1
@@ -357,9 +358,25 @@ export default function ResearchFigure({ kind, posteriors = [], sx }) {
       if (kind === 'bayesian') drawDiagnostics(time, reduced)
       else drawSystems(time, reduced)
     }
-    return animateCanvas({ element: host, render: draw, resize, readColors, offset: kind === 'bayesian' ? 3500 : 0, reducedTime: 9000 })
+    const controls = {}
+    const stop = animateCanvas({ element: host, render: draw, resize, readColors, offset: kind === 'bayesian' ? 3500 : 0, reducedTime: 9000, controls })
+    if (kind !== 'bayesian') return stop
 
-  }, [kind, posteriors])
+    // Draw the other panels immediately. Refresh the still frame as well as live playback.
+    const controller = new AbortController()
+    fetch('/research/posteriors.json', { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(`Could not load research trajectories (${response.status})`)
+        return response.json()
+      })
+      .then(data => {
+        if (controller.signal.aborted) return
+        posteriors = data
+        controls.refresh()
+      })
+      .catch(error => { if (!controller.signal.aborted) console.warn(error) })
+    return () => { controller.abort(); stop() }
+  }, [kind])
 
   return (
     <Box aria-hidden="true" data-research-figure={kind} sx={{ position: 'relative', width: '100%', ...sx }}>

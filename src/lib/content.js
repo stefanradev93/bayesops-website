@@ -43,7 +43,6 @@ export const getCitations = () => withSlugs(readYaml('citations.yaml'))
 export const getAwards = () => withSlugs(readYaml('awards.yaml'))
 export const getProducts = () => withSlugs(readYaml('products.yaml'))
 export const getProductStory = (slug) => readYaml('product-stories.yaml').find((story) => story.slug === slug)
-export const getBayesFlowDemo = () => JSON.parse(read('demos', 'bayesflow-lotka-volterra.json'))
 export const getSuperstatsDemo = () => JSON.parse(read('demos', 'superstats-ddm.json'))
 export const getApplications = () => withSlugs(readYaml('applications.yaml'))
 // These aliases keep the former collection routes working while Products is
