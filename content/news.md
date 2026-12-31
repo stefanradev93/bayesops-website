@@ -1,3 +1,8 @@
+### December 2026
+
+- **Merry Christmas and Happy New Year! We look forward to 365 more days of amortizing!**
+- [Stefan T. Radev](/members/stefan-radev) gave a talk on the unreasonable effectiveness of amortized inference at WU Vienna’s [Department of Business Analytics and Decision Sciences](https://www.wu.ac.at/en/bads/home).
+
 ### November 2026
 
 - [Niels Bracher](/members/niels-bracher) presented a poster on Bayesian denoising at the [2026 Neuroscience of the Everyday World Conference](https://www.cheninstitute.org/events-new/boston-university-new-conference) at Boston University and received a Trainee Travel Award.

@@ -42,8 +42,7 @@ gitignored `public/images/` directory from the source files in `assets/images/`,
 then starts Next.js. Seeing image-conversion output before the server starts is
 expected.
 
-Use `npm install` instead of `npm ci` only when intentionally changing or adding
-dependencies, since it may update `package-lock.json`.
+Use `npm install` instead of `npm ci` only when intentionally changing or adding dependencies, since it may update `package-lock.json`.
 
 ### Test a production build locally
 
@@ -61,9 +60,7 @@ Preview that exported site at <http://localhost:4000>:
 npm start
 ```
 
-`npm start` uses `npx serve`, which may download the small `serve` utility the
-first time it is run. As an alternative, systems with Python 3 can serve the
-same export with:
+`npm start` uses `npx serve`, which may download the small `serve` utility the first time it is run. As an alternative, systems with Python 3 can serve the same export with:
 
 ```bash
 python3 -m http.server 4000 -d out
@@ -80,8 +77,7 @@ python3 -m http.server 4000 -d out
 | `npm run optimize:images` | Regenerate only `public/images/`. |
 | `npm run citations` | Refresh publication metadata; this requires internet access. |
 
-If port 4000 is already occupied, stop the process using it or run the image
-step and Next.js manually on another port:
+If port 4000 is already occupied, stop the process using it or run the image step and Next.js manually on another port:
 
 ```bash
 npm run optimize:images
